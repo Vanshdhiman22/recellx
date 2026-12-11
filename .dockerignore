@@ -1,0 +1,9 @@
+.runtime
+*.sqlite3*
+**/__pycache__
+**/node_modules
+studio/.next
+studio/out
+uploads
+.env*
+

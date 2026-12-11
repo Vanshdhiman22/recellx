@@ -1,0 +1,43 @@
+{% load prices %}<div class="market new-phone-extras">
+  <section class="budget-panel" id="budget" aria-labelledby="budget-title">
+    <div>
+      <h2 id="budget-title">Working with a smaller budget?</h2>
+      <p>Compare refurbished units by condition, battery and repair history.</p>
+      {% if lowest_refurbished %}<p><strong>From ₹{{ lowest_refurbished.price|inr }}</strong>{% if lowest_refurbished.demo %} · Demo pricing{% endif %}</p>{% endif %}
+    </div>
+    {% include "refurb_cta.html" %}
+  </section>
+  {% include "new_phone_guide.html" %}
+  <section id="iphone-colours" aria-labelledby="iphone-colours-title">
+    <h2 id="iphone-colours-title">Find your iPhone colour</h2>
+    <p>Official Apple product images. Check ReCellx’s New Phones catalog for available stock.</p>
+    <div class="tiles">
+      {% for phone in gallery %}
+      <article class="official-phone" data-official-phone>
+        {% with colour=phone.colours.0 %}
+        <img src="{{ colour.image }}" loading="lazy" alt="{{ phone.model }} in {{ colour.name }}">
+        <h3><a class="official-card-link" href="{{ colour.inspect_url }}" aria-label="Inspect {{ phone.model }}">{{ phone.model }}</a></h3>
+        <p class="official-finish" aria-live="polite">{{ colour.name }}</p>
+        <div class="official-offer" aria-live="polite">
+          <p data-store-price {% if not colour.listing %}hidden{% endif %}>{% if colour.listing %}₹{{ colour.listing.price|inr }}{% if colour.listing.demo %} · Demo price{% endif %}{% endif %}</p>
+          <span data-out-of-stock {% if colour.listing %}hidden{% endif %}>Currently unavailable at ReCellx</span>
+        </div>
+        {% endwith %}
+        <div class="official-swatches" role="group" aria-label="{{ phone.model }} colours">
+          {% for colour in phone.colours %}
+          <button type="button" data-finish="{{ colour.name }}" data-image="{{ colour.image }}" data-alt="{{ phone.model }} in {{ colour.name }}" data-inspect-url="{{ colour.inspect_url }}" {% if colour.listing %}data-buy-url="{{ colour.listing.buy_url }}" data-store-amount="{{ colour.listing.price }}" {% if colour.listing.demo %}data-demo{% endif %}{% endif %} aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ colour.name }}</button>
+          {% endfor %}
+        </div>
+        {% with colour=phone.colours.0 %}
+        <form class="official-buy" method="post" {% if colour.listing %}action="{{ colour.listing.buy_url }}"{% else %}hidden{% endif %}>
+          {% csrf_token %}
+          <button type="submit">Add to cart</button>
+        </form>
+        {% endwith %}
+      </article>
+      {% endfor %}
+    </div>
+    <a class="action" href="{% url 'catalog' %}">Shop New Phones</a>
+  </section>
+</div>
+<script src="/static/market/official-colours.js" defer></script>

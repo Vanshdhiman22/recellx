@@ -1,0 +1,27 @@
+.market .phone-finder {
+  --surface:#242016;--ink:#fbf4df;--line:#736746;--tint:#e7cd8d;--accent-ink:#241c0d;
+  max-width:1030px;margin:0 auto 36px;padding:0;overflow:hidden;border-radius:24px;
+  background:var(--surface);color:var(--ink);grid-template-columns: .88fr 1.12fr;gap:0;
+}
+html[data-theme=light] .market .phone-finder{--surface:#fffefa;--ink:#222a28;--line:#acae9e;--tint:#244b43;--accent-ink:white}
+.phone-finder-intro{position:relative;isolation:isolate;overflow:hidden;background:#d4e1d5;color:#193f37;padding:clamp(25px,4vw,52px);min-height:420px}
+.phone-finder-intro h1{position:relative;z-index:1;font-size:clamp(42px,5.2vw,76px);line-height:.98}
+.phone-finder-intro p{position:relative;z-index:1;max-width:31ch;line-height:1.55}
+.finder-art{position:absolute;inset:43% 0 0;display:grid;place-items:center;background:repeating-radial-gradient(ellipse at 55% 100%,transparent 0 49px,#8faa982d 50px 51px,transparent 52px 78px)}
+.finder-art img{height:100%;width:82%;object-fit:contain;mix-blend-mode:multiply;transform:rotate(-8deg);filter:drop-shadow(5px 10px 7px #314c3c26)}
+#finder-quiz{padding:clamp(24px,4vw,52px);align-self:center;margin:0;display:block}
+#finder-progress{margin:0 0 6px;font-size:14px}
+#finder-meter{display:block;width:100%;height:5px;border:0;appearance:none;border-radius:4px;overflow:hidden;margin:0 0 24px;background:#96948440;color:var(--tint)}
+#finder-meter::-webkit-progress-bar{background:#96948440}#finder-meter::-webkit-progress-value{background:var(--tint)}#finder-meter::-moz-progress-bar{background:var(--tint)}
+#finder-quiz fieldset{margin:0;padding:0;border:none;min-width:0}
+#finder-quiz legend,#finder-quiz [data-step]>label:not(.answer-card){font-size:clamp(21px,2.2vw,29px);font-weight:650;line-height:1.2;margin:0 0 14px;letter-spacing:-.025em}
+#finder-quiz .answer-card{display:flex;gap:12px;align-items:center;background:transparent;padding:11px 14px;border:1px solid var(--line);border-radius:11px;min-height:45px;box-sizing:border-box;cursor:pointer;font-size:15px;color:var(--ink);margin:7px 0}
+#finder-quiz .answer-card:has(:checked){border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint)}
+#finder-quiz input[type=radio]{min-height:0;width:18px;height:18px;margin:0;accent-color:var(--tint);flex:none}
+#finder-quiz .answer-card:focus-within{outline:2px solid var(--tint);outline-offset:2px}
+#budget-presets{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+#finder-quiz #budget-presets button,#finder-quiz #finder-back{margin:0;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:7px 13px}
+#finder-quiz #budget-presets [aria-pressed=true]{border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint)}
+#finder-quiz .quiz-actions{margin-top:22px;align-items:center}
+#finder-quiz .quiz-actions button{margin:0;background:var(--tint);color:var(--accent-ink);padding:12px 22px;border-radius:24px}
+@media(max-width:680px){.market .phone-finder{grid-template-columns:1fr}.phone-finder-intro{min-height:0;padding:24px 35% 24px 22px}.phone-finder-intro p{font-size:14px}.finder-art{inset:0 -3% 0 67%}.finder-art img{width:100%}#finder-quiz{padding:24px 20px}}

@@ -1,0 +1,190 @@
+[
+  {
+    "model": "iPhone 18 Pro",
+    "source": "https://www.apple.com/in/shop/buy-iphone/iphone-18-pro",
+    "colours": [
+      {
+        "name": "Black",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-black-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCWEQvUEQ2K0RlZDNJelh6T1hiakdBdytYcDJJakhmeWdzWGE3eWZweldlbU01ZlZDa0xRSGNsZGN2cGtrRCtsV0tMSEdWSm02WG9JS0VxaEpJQnZwSFF4aU04bVBaVGpXenUzcE1tZ0JTTWk",
+        "image": "/images/official-iphone-18-pro-finish-select-black-202609.webp"
+      },
+      {
+        "name": "Burgundy",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-burgundy-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCVmtqbnQyNWMvcld5Yy9DTnQyVUlQYWlwUGhxdXZuRTRGejlubW1oYWpjbUJ2MUJtQ2VhYWlBc1UxbHhMSzFTQjhlcC9qYU9xUXZmS1NmbGxtTVBCNVAvWncyUEszSEVwdS9nWVBDSFpPZmY",
+        "image": "/images/official-iphone-18-pro-finish-select-burgundy-202609.webp"
+      },
+      {
+        "name": "Glacier",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-glacier-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCZFJQQXM4NUJneHhVVGhBeWh4RFRuMmd4MlArR3d3Tzc0cVhQN3J0NEdPb1gyaWxBVG1PRTU2YzhCN2c2emhzWHZ5ZTZTY3RKM0U0VzN2UzRGTGtzQ3BSTWlHRk01TzQ3QWhsMHdBb0NQZkk",
+        "image": "/images/official-iphone-18-pro-finish-select-glacier-202609.webp"
+      },
+      {
+        "name": "Silver",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-silver-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCVGJOdEdsYjE3KzExOGFjT0NXdW5CRXlFVTNWQ2NHZnVQZ1ZHVERRSkREclQ5NVJ4OStiQklybHZqYkJwOUI0UWdxbzNTY3U5ODZDSkhYT1hNS1JHaWNmOVR5UGFsc2xtOXNhVml5ZmhaTkg",
+        "image": "/images/official-iphone-18-pro-finish-select-silver-202609.webp"
+      }
+    ]
+  },
+  {
+    "model": "iPhone 18 Pro Max",
+    "source": "https://www.apple.com/in/shop/buy-iphone/iphone-18-pro",
+    "colours": [
+      {
+        "name": "Black",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-max-finish-select-black-202609?wid=940&hei=1112&fmt=png-alpha&.v=UmkydCsrWUVqOXF2VEM2dzB6cklhWUQ2cmRnWCtSNmVDd2t4cWxWSnIvNmxIMGwrWFVjeE1VUlRMRWVWaXVleHNjcXQ1U2FBY2RzWU80SEN4Z1NYZXA4TndFSGFWdWZMa21CRXlrUm45elpxZTk0czYvTGlFaFJ6MUo4NytKelc",
+        "image": "/images/official-iphone-18-pro-max-finish-select-black-202609.webp"
+      },
+      {
+        "name": "Burgundy",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-max-finish-select-burgundy-202609?wid=940&hei=1112&fmt=png-alpha&.v=UmkydCsrWUVqOXF2VEM2dzB6cklhWUQ2cmRnWCtSNmVDd2t4cWxWSnIvNUx6WCtoaUlSYjRxQWg5OHYwMGU3Y0V3S0grNWRDVTNuaVhuc2dPbTQ4Q0V1RGVGY05iMGVCVXhlTE1BQUZjMDAxTm1nZUsxSHRZRDZzS3RtMVpRd0Q",
+        "image": "/images/official-iphone-18-pro-max-finish-select-burgundy-202609.webp"
+      },
+      {
+        "name": "Glacier",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-max-finish-select-glacier-202609?wid=940&hei=1112&fmt=png-alpha&.v=UmkydCsrWUVqOXF2VEM2dzB6cklhWUQ2cmRnWCtSNmVDd2t4cWxWSnIvNlIrVGhreVd3bkM2T2VVUFVFWDlxYWV5ZElERWRzQWhyQ0Rwckl6Y1pkWnBzc0VHaDlyWnc3WFg1a2VpT21xTVVSTFY0UkdPZmR4RjZFWCtGdUNoa2E",
+        "image": "/images/official-iphone-18-pro-max-finish-select-glacier-202609.webp"
+      },
+      {
+        "name": "Silver",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-max-finish-select-silver-202609?wid=940&hei=1112&fmt=png-alpha&.v=UmkydCsrWUVqOXF2VEM2dzB6cklhWUQ2cmRnWCtSNmVDd2t4cWxWSnIvNWtvNWRUSnBraGdtbVpoaEhCcStEZ1JIMnJUYkhxeFlQUFF6U1JnK1dZZmROL1VCcUxMZGhIeWpHS1Y3Y0ZmQnB1TDcrSFk1dTh4UW5LRWFTUk84MUg",
+        "image": "/images/official-iphone-18-pro-max-finish-select-silver-202609.webp"
+      }
+    ]
+  },
+  {
+    "model": "iPhone Duo",
+    "source": "https://www.apple.com/in/shop/buy-iphone/iphone-duo",
+    "colours": [
+      {
+        "name": "Night Sky",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-duo-finish-select-night-sky-202609_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=L2FnUkNTRm43ZDRCREFsdzlaeThkZ3h0LzRVb3pVcDdFRFlBZW9LdlZnTjJ1NkZ0TkE5ZzRHNUhmamVaVWxXSkRuR3ljTkdyZGZYbGg5UG1QeTJVbGQyR2tOUXB3djVMUlZ5MXNlU3Y1SWNXYjNqL1hNUUhlYzJPZUYzRENWbWs0S3lKM1JTQnF5dlhLQzZYMG93dGpn",
+        "image": "/images/official-iphone-duo-finish-select-night-sky-202609_GEO_EMEA.webp"
+      },
+      {
+        "name": "Star White",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-duo-finish-select-star-white-202609_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=L2FnUkNTRm43ZDRCREFsdzlaeThka1hsOUZkQmZFRkQ2eEh0dEM0bVFwVzF3RWxFNUVKd3pZRkFiSGVlUHBCRktsaDZCRTdwVmZsbUQxU2VUck93NjlvcndIY3JSYzdyTFBYeUJTMjEvdEpzZ3dUM3RMTVJZZFp4L3JzcjBvYlAxUzJGOTRIVFZLcmRBdTQ0aG1ZVVRR",
+        "image": "/images/official-iphone-duo-finish-select-star-white-202609_GEO_EMEA.webp"
+      }
+    ]
+  },
+  {
+    "model": "iPhone Air",
+    "source": "https://www.apple.com/in/shop/buy-iphone/iphone-air",
+    "colours": [
+      {
+        "name": "Cloud White",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-cloudwhite-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsTS8xdU11cWJCczZ1VVpEY09DWGZFdGgxbFlBMFlXdTA0NWNRWXQyUEZBcktsaDZCRTdwVmZsbUQxU2VUck93NjlvcndIY3JSYzdyTFBYeUJTMjEvdElnKzhGdWJBSGdBSGRVRVpQSExyaUordWRDTS8zYk50Q0FlV0JmQkJLUndn",
+        "image": "/images/official-iphone-air-finish-select-cloudwhite-202509_GEO_EMEA.webp"
+      },
+      {
+        "name": "Light Gold",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-lightgold-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQ0FRNjA2a0FndFVGandMdTMzMTI3TzFvbGdlNlcwZkZzVUpFYkVrUDF0U0RuR3ljTkdyZGZYbGg5UG1QeTJVbGQyR2tOUXB3djVMUlZ5MXNlU3Y1SWNjWHFwMDVmK3ZicTBmZndvM2lLdURDZno4WlBwUkNlc2VlZ2FYcnZBTGZ3",
+        "image": "/images/official-iphone-air-finish-select-lightgold-202509_GEO_EMEA.webp"
+      },
+      {
+        "name": "Sky Blue",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-skyblue-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsSTc3enVEMmlQcEEzL2lLSlkvSU10ZGUxZTZNR2J3MXhyUEZGV3E0a2FOMW82dGJIRVZNUndyOWVxbHpaUDhyOEtkYzJyNDZucEFPaGl5YjJKbWpsa042bUNaZ2RZNVFId1Y5Tmlzd29qa2RmbW94YnYxc1YvNXZ4emJGL0IxNFp3",
+        "image": "/images/official-iphone-air-finish-select-skyblue-202509_GEO_EMEA.webp"
+      },
+      {
+        "name": "Space Black",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-spaceblack-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsT1EwWVYrK0M3QzlJTEFOMng5bDMrd1JCUDRISUs0WUFTb0F4S2ZDRE9hUUtsaDZCRTdwVmZsbUQxU2VUck93NjlvcndIY3JSYzdyTFBYeUJTMjEvdElnKzhGdWJBSGdBSGRVRVpQSExyaUplY3I3dWhBYkIrUDllM1FYSVRTVGx3",
+        "image": "/images/official-iphone-air-finish-select-spaceblack-202509_GEO_EMEA.webp"
+      }
+    ]
+  },
+  {
+    "model": "iPhone 17",
+    "source": "https://www.apple.com/in/shop/buy-iphone/iphone-17",
+    "colours": [
+      {
+        "name": "Black",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-black-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxb2VRRjNicDE2eUYxNWtxdDZEUE9tUXk4a1JMMHVIajFZM0xweUp1eVU3VFJIMnJUYkhxeFlQUFF6U1JnK1dZZmROL1VCcUxMZGhIeWpHS1Y3Y0ZmQm9HQ2xCSVNBa0hvSld0dy9pTmRHSG4",
+        "image": "/images/official-iphone-17-finish-select-black-202509_GEO_EMEA.webp"
+      },
+      {
+        "name": "Lavender",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-lavender-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcUlHcmZkMUl0cGRrS2JXMzRCZWNFbGUxZTZNR2J3MXhyUEZGV3E0a2FOMW82dGJIRVZNUndyOWVxbHpaUDhyOEtkYzJyNDZucEFPaGl5YjJKbWpsa1ByaGhPYm9zQ2xXbTd5VHZVWklNaVJmbW94YnYxc1YvNXZ4emJGL0IxNFp3",
+        "image": "/images/official-iphone-17-finish-select-lavender-202509_GEO_EMEA.webp"
+      },
+      {
+        "name": "Mist Blue",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-mistblue-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxaFUrdlByZTJvbHVPZlZpd2VmTDUrWmUxZTZNR2J3MXhyUEZGV3E0a2FOMW82dGJIRVZNUndyOWVxbHpaUDhyOEtkYzJyNDZucEFPaGl5YjJKbWpsa08xVThmOTkxMWhWOVBQckkvdTU4MWlmbW94YnYxc1YvNXZ4emJGL0IxNFp3",
+        "image": "/images/official-iphone-17-finish-select-mistblue-202509_GEO_EMEA.webp"
+      },
+      {
+        "name": "Sage",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-sage-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcldEenhQbG0wTEZiekdTaVhUYlUxMm90UXgrbW1MeGRWY29mYy9tbTZ6cnNjcXQ1U2FBY2RzWU80SEN4Z1NYZXA4TndFSGFWdWZMa21CRXlrUm45elo4M2hTWDRvMU1pdlFqeUlYcXMyblo",
+        "image": "/images/official-iphone-17-finish-select-sage-202509_GEO_EMEA.webp"
+      },
+      {
+        "name": "White",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-white-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcXFXRXVNZU9PTnQ3OTN2dlJVVVVMMHk4a1JMMHVIajFZM0xweUp1eVU3VFJIMnJUYkhxeFlQUFF6U1JnK1dZZmROL1VCcUxMZGhIeWpHS1Y3Y0ZmQnBVMUNrVVRWbmRmYm1MQVF2SjUyRDU",
+        "image": "/images/official-iphone-17-finish-select-white-202509_GEO_EMEA.webp"
+      }
+    ]
+  },
+  {
+    "model": "iPhone 17e",
+    "source": "https://www.apple.com/in/shop/buy-iphone/iphone-17e",
+    "colours": [
+      {
+        "name": "Black",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-select-black-202603?wid=940&hei=1112&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczZE5sc2lRMHRoVncyYVNaOGVLMmg1VlBZazlJRGVEQWQwTTIwSTJ6bFFLRi8rcENYK21tdXRtQ1lhS2pYNUNvcElYaWdsK3I0azJyRXIvQzRLSzJla2o2Q1FLdUJpbzlycW1pNkwyajhBaDA",
+        "image": "/images/official-iphone-17e-finish-select-black-202603.webp"
+      },
+      {
+        "name": "Soft Pink",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-select-softpink-202603?wid=940&hei=1112&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczVk9TZFRrcStTaFFFUEl5NVBQdnhTYkNUSFNLYWFuaDRXMkRQUHBjWXViYk01ZlZDa0xRSGNsZGN2cGtrRCtsV0FDcEplT2d6SndHT0tJeEpWbGxTK0FFQ1drQnYvT2p3OWwzT3FGNDJwWVY",
+        "image": "/images/official-iphone-17e-finish-select-softpink-202603.webp"
+      },
+      {
+        "name": "White",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-select-white-202603?wid=940&hei=1112&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczV2JFb21La2tETXNDUUZERmJQcFZtZFBZazlJRGVEQWQwTTIwSTJ6bFFLRi8rcENYK21tdXRtQ1lhS2pYNUNvcElYaWdsK3I0azJyRXIvQzRLSzJla2pHSXJjTmdkLzVIWnVRYmpocXFLZUU",
+        "image": "/images/official-iphone-17e-finish-select-white-202603.webp"
+      }
+    ]
+  },
+  {
+    "model": "iPhone 16",
+    "source": "https://www.apple.com/in/shop/buy-iphone/iphone-16",
+    "colours": [
+      {
+        "name": "Black",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-black-select-202409?wid=940&hei=1112&fmt=png-alpha&.v=Y1l1MmFiWkNUWmJ0WXkrVTNiMnhxZlFHMjdmeEI3ZzNwbjk3M1hjdHArTkVmYXROc2VyRmc4OUROSkdENVpoOTAzOVFHb3N0MkVmS01ZcFh0d1Y4R3NOVllIRERCYjlmaTdvMDdrWGVkSm8",
+        "image": "/images/official-iphone-16-black-select-202409.webp"
+      },
+      {
+        "name": "Pink",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-pink-select-202409?wid=940&hei=1112&fmt=png-alpha&.v=UVNpeHhuaEtmVmFjT28wSWtUWE40Z1V5N29UUE5sYkU5bzFjbnV4MlZFK3h5cTNsSm9CeDJ4ZzdnY0xHQkpkNm53M0FRZHBXNTh1U1lFVEtSR2YzTm5BTWNTTDd0aXhNTTNzYjcxKzVuY2M",
+        "image": "/images/official-iphone-16-pink-select-202409.webp"
+      },
+      {
+        "name": "Teal",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-teal-select-202409?wid=940&hei=1112&fmt=png-alpha&.v=ZWQwWE02eFY3dENRdXRQQkhqUUNjZ1V5N29UUE5sYkU5bzFjbnV4MlZFK3h5cTNsSm9CeDJ4ZzdnY0xHQkpkNm53M0FRZHBXNTh1U1lFVEtSR2YzTmlKalFROW1uRVl3NkN0RVV1bzVNSHc",
+        "image": "/images/official-iphone-16-teal-select-202409.webp"
+      },
+      {
+        "name": "Ultramarine",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-ultramarine-select-202409?wid=940&hei=1112&fmt=png-alpha&.v=aWI5aGdudlZCalMrV3A2QU5NeUlaUS9CQ2hhaHB3cVp0QldQUmg0R3F6NURreFIvckpMM0RHVW1acklsZHpObDJpdkFkeXRGenVzczlmSUZMYlgrMHBJQzFqek53VEVRN3NLQnhtYWpXTnYrNUdoc3VSMTlEQkd4dTVQR01rblc",
+        "image": "/images/official-iphone-16-ultramarine-select-202409.webp"
+      },
+      {
+        "name": "White",
+        "original": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-white-select-202409?wid=940&hei=1112&fmt=png-alpha&.v=MkE3NkkvUnNnYkI2clJibUlEOUdsL1FHMjdmeEI3ZzNwbjk3M1hjdHArTkVmYXROc2VyRmc4OUROSkdENVpoOTAzOVFHb3N0MkVmS01ZcFh0d1Y4R3MwbnBaMVNXWi9NZWc5bnFQbm5ncFE",
+        "image": "/images/official-iphone-16-white-select-202409.webp"
+      }
+    ]
+  },
+  {
+    "model": "Galaxy S26 Ultra",
+    "source": "https://www.samsung.com/in/smartphones/galaxy-s26-ultra/buy/",
+    "colours": [
+      {
+        "name": "Cobalt Violet",
+        "original": "https://images.samsung.com/in/smartphones/galaxy-s26-ultra/buy/product_color_cobaltViolet_MO.jpg",
+        "image": "/images/official-galaxy-s26-ultra-cobalt-violet-light.webp"
+      }
+    ]
+  }
+]

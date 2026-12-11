@@ -1,0 +1,98 @@
+{% load static prices %}
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop, sell or exchange smartphones with ReCellX in Santacruz East, Mumbai.">
+  <title>{% if collection %}{{ collection.title }}{% else %}Smartphone deals in Mumbai{% endif %} · ReCellX</title>
+  <link rel="stylesheet" href="{% static 'market/storefront.css' %}">
+  {% if not collection %}
+  <script src="{% static 'market/storefront-welcome.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'market/phone-showcase.css' %}">
+  <script src="{% static 'market/phone-showcase.js' %}" defer></script>
+  {% endif %}
+  <script src="{% static 'market/storefront-browse.js' %}" defer></script>
+  <script src="{% static 'market/storefront-compare.js' %}" defer></script>
+  <script src="{% static 'market/storefront-wishlist.js' %}" defer></script>
+  <link rel="stylesheet" href="{% static 'market/unit-gallery-motion.css' %}">
+  <script src="{% static 'market/storefront-motion.js' %}" defer></script>
+  <link rel="stylesheet" href="{% static 'market/specular-button.css' %}">
+  <script src="{% static 'market/specular-button.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% if not collection %}<div class="welcome-intro" hidden>
+    <div class="intro-wordmark" aria-hidden="true">
+      <span class="intro-greeting">Welcome to</span>
+      <span class="intro-name"><span class="intro-mist"></span><span>R</span><span>e</span><span>C</span><span>e</span><span>l</span><span>l</span><strong>X</strong></span>
+    </div>
+  </div>{% endif %}
+  <header class="shell header">
+    <a class="brand neon-wordmark" href="{% url 'home' %}" aria-label="ReCellX home">ReCell<span>X</span></a>
+    <nav aria-label="Main navigation"><a href="{% if collection %}#shop{% else %}#choose-market{% endif %}">Shop</a><a href="#support">Visit us</a><a href="/account/#saved-phones">Wishlist</a></nav>
+    <div class="header-actions">
+      <a class="location" href="#support">Santacruz East, Mumbai <span aria-hidden="true">↗</span></a>
+      <a class="profile-link" href="/account/">Profile</a>
+    </div>
+  </header>
+  <main id="main">
+    {% if cfg.banner and not cfg.banner|slice:":4" == "Demo" %}<p class="shell banner">{{ cfg.banner }}</p>{% endif %}
+    {% if not collection %}
+    {% include "phone_showcase.html" %}
+    {% include "store_services.html" %}
+    {% endif %}
+    <section id="shop" class="shell shop{% if collection %} collection-shop{% endif %}" aria-labelledby="shop-title">
+      <div class="section-head">
+        <div>
+          {% if collection %}
+          <h1 id="shop-title">{{ collection.title }}</h1>
+          {% else %}
+          <h2 id="shop-title">Find your deal.</h2>
+          <p>Start with your budget or the kind of phone you want.</p>
+          {% endif %}
+        </div>
+        <a class="text-link" href="{% url 'phone_finder' %}">Help me choose <span aria-hidden="true">↗</span></a>
+      </div>
+      <form class="filter browse-form{% if collection %} collection-filters{% endif %}" action="{{ browse_url }}#shop" method="get">
+        <input type="hidden" name="category" value="{{ category }}">
+        <label>Search phones<input type="search" name="q" value="{{ query }}" maxlength="100" placeholder="e.g. iPhone 16 or Samsung"></label>
+        <label>Budget<select name="budget"><option value="">Any budget</option>{% for value,label in budgets %}<option value="{{ value }}"{% if value == budget %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+        {% for key,label,choices,selected in collection_filters %}
+        <label><span id="collection-filter-{{ key }}">{{ label }}</span><select name="{{ key }}" aria-labelledby="collection-filter-{{ key }}"><option value="">Any {{ label|lower }}</option>{% for value in choices %}<option value="{{ value }}"{% if value == selected %} selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+        {% endfor %}
+        <button class="primary specular-button" type="submit">Search <span aria-hidden="true">↗</span></button>
+      </form>
+      {% if not collection %}<nav class="categories browse-categories" aria-label="Browse by category">
+        <a href="{% url 'home' %}?{% if query %}q={{ query|urlencode }}&amp;{% endif %}budget={{ budget|urlencode }}#shop" data-category=""{% if not category %} aria-current="true"{% endif %}>All phones</a>
+        {% for value, item in categories %}<a href="{% url 'home' %}?category={{ value }}&amp;q={{ query|urlencode }}&amp;budget={{ budget|urlencode }}#shop" data-category="{{ value }}"{% if value == category %} aria-current="true"{% endif %}>{{ item.0 }}</a>{% endfor %}
+      </nav>{% endif %}
+      <p class="browse-status" role="status"></p>
+      <div class="browse-feedback">
+        <p class="browse-loader" hidden aria-hidden="true">
+          <span class="loader-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          Finding phones…
+        </p>
+        <p class="browse-error" hidden></p>
+      </div>
+      <div id="browse-results">{% include "storefront_results.html" %}</div>
+    </section>
+    <section class="shell after" aria-label="Store and stock alerts">
+      {% include "store_location.html" %}
+      <div class="alerts"><h2>Waiting for a specific phone?</h2><p>Tell us your preferred model, storage, condition and budget.</p><a class="text-link" href="/stock-alerts/">Set a stock alert <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="{% url 'home' %}">ReCell<span>X</span></a><a class="text-link" href="#support">Store and contact</a></footer>
+  <aside class="compare-dock" aria-label="Phone comparison selection" hidden>
+    <div><strong data-compare-count></strong><ul data-compare-selection></ul></div>
+    <button type="button" data-compare-clear>Clear</button>
+    <button type="button" class="primary" data-compare-open>Compare phones</button>
+  </aside>
+  <div class="browse-status" data-compare-status role="status"></div>
+  <div class="browse-status" data-wishlist-status role="status"></div>
+  <dialog class="compare-dialog" aria-labelledby="compare-heading">
+    <div class="compare-heading"><h2 id="compare-heading">Compare phones</h2><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
+    <div data-compare-content></div>
+  </dialog>
+</body>
+</html>

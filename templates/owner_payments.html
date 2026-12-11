@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}{% load prices %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="/static/market/owner.css">{% endblock %}
+{% block content %}<main class="owner-workspace">{% include "owner_navigation.html" %}
+<h1>Payments ledger</h1><p>Record a payment already received against an order. Each entry keeps its reference, date and operator.</p>
+<div class="ledger-summary"><div>Recorded payments<strong>₹{{ collected|inr }}</strong></div><div>Outstanding<strong>₹{{ outstanding|inr }}</strong></div></div>
+{% if form.errors %}<div role="alert">{{ form.errors }}</div>{% endif %}
+{% for o in orders %}<article class="ledger-order"><small>{{ o.created }} · Order {{ o.pk }}</small><h2>{{ o.user.get_full_name|default:o.user.username }}</h2><p>{{ o.user.email }} · {% for l in o.lines.all %}{{ l.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</p><p>Total ₹{{ o.total|inr }} · Recorded ₹{{ o.paid|inr }} · Balance <strong>₹{{ o.balance|inr }}</strong></p>
+{% for r in o.receipts.all %}<p class="receipt">{{ r.created }} · {{ r.get_method_display }} · ₹{{ r.amount|inr }} · {{ r.reference }} · Recorded by {{ r.recorded_by.username }}</p>{% endfor %}
+{% if o.balance and perms.market.add_paymentreceipt and perms.market.change_order %}<details><summary>Record payment</summary><form method="post" class="receipt-form">{% csrf_token %}<input type="hidden" name="order" value="{{ o.pk }}"><label>Amount (₹)<input type="number" min="1" max="{{ o.balance }}" name="amount" required></label><label>Method<select name="method">{% for key,label in form.fields.method.choices %}{% if key %}<option value="{{ key }}">{{ label }}</option>{% endif %}{% endfor %}</select></label><label>Receipt reference<input name="reference" maxlength="100" required></label><button class="owner-primary">Save entry</button></form></details>{% endif %}
+</article>{% empty %}<p>Orders will appear here when customers check out.</p>{% endfor %}</main>{% endblock %}

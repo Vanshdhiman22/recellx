@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Try a demo account{% endblock %}
+{% block content %}
+<section class="narrow demo-account" aria-labelledby="demo-account-title">
+  <h1 id="demo-account-title">Try a demo account</h1>
+  <p>Save favourite phones, place a demo order and see it in your account. You can start without an email or password.</p>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit">Continue with demo account</button>
+  </form>
+  <a href="{% url 'catalog' %}">Browse phones</a>
+</section>
+{% endblock %}

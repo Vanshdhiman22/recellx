@@ -1,0 +1,6 @@
+{% url "discover" as buy_url %}
+<nav class="showroom-journeys" aria-label="Choose your journey">
+  <a class="shop-all" href="{{ buy_url }}#deals">Buy phones</a>
+  <a class="shop-all" href="/sell/">Sell your phone</a>
+  <a class="shop-all" href="{{ buy_url }}?intent=exchange#deals">Exchange</a>
+</nav>

@@ -1,0 +1,15 @@
+{% load prices %}<article class="phone-card" data-unit="{{ p.pk }}">
+  {% if p.cover %}<img loading="lazy" src="{{ p.cover }}" alt="{{ p.model }} in {{ p.colour }}">{% endif %}
+  <div>
+    <small>{{ p.get_condition_display }} · {{ p.pk }}{% if p.demo %} · Demo{% endif %}</small>
+    <h3><a class="phone-card-link" href="{% url 'detail' p.pk %}">{{ p.model }}</a></h3>
+    <p>{{ p.storage }}{% if p.condition != "new" %} · {{ p.grade }} · {{ p.battery }}% battery{% else %} · {{ p.colour }}{% endif %}</p>
+    <a class="unit-inspect" href="{% url 'detail' p.pk %}">Inspect unit →</a> <b data-price>₹{{ p.price|inr }}</b> <span data-state>{{ p.get_state_display }}</span>
+    {% if p.quantity %}
+    <form class="phone-card-buy" method="post" action="{% url 'add_cart' p.pk %}">
+      {% csrf_token %}
+      <button type="submit" data-buy>Add to cart</button>
+    </form>
+    {% endif %}
+  </div>
+</article>

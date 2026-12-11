@@ -1,0 +1,11 @@
+[data-crop="screen"] { object-view-box: inset(0 0 0 46%); }
+[data-crop="camera"] { object-view-box: inset(0 56% 61% 10%); }
+[data-crop="finish"] { object-view-box: inset(39% 54% 5% 13%); }
+.photo-depth-frame { position:relative; overflow:hidden; perspective:1050px; touch-action:pan-y; }
+.photo-depth-frame .phone-outgoing {
+  position:absolute;
+  top:50%;
+  left:50%;
+  translate:-50% -50%;
+  pointer-events:none;
+}

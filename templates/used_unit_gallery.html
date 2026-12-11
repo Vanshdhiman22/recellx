@@ -1,0 +1,31 @@
+<section class="used-unit-gallery" data-depth-gallery aria-labelledby="used-unit-photos">
+  <h2 id="used-unit-photos">{% if p.demo %}Demo photos{% else %}Photos of this unit{% endif %}</h2>
+  {% load static %}
+  {% if used_photos %}
+    <link rel="stylesheet" href="{% static 'market/unit-gallery-motion.css' %}">
+    <script src="{% static 'market/storefront-motion.js' %}" defer></script>
+    {% with first=used_photos.0 %}
+    <button type="button" class="main-photo" aria-label="Enlarge unit photo">
+      <img id="main-photo" src="{{ first.url }}" data-crop="{{ first.crop|default:'' }}" alt="{% if first.angle %}{{ first.angle|capfirst }} · {% endif %}{{ first.caption }}">
+    </button>
+    <p class="unit-photo-caption" data-current-photo-caption aria-live="polite">{% if first.angle %}{{ first.angle|capfirst }} · {% endif %}{{ first.caption }}</p>
+    {% endwith %}
+    <div class="thumbnails" role="group" aria-label="Unit photos">
+      {% if used_photos|length > 1 %}<button type="button" class="gallery-arrow" data-photo-step="-1" aria-label="Previous photo" hidden>←</button>{% endif %}
+      {% for photo in used_photos %}
+      <button type="button" data-image="{{ photo.url }}" data-crop="{{ photo.crop|default:'' }}" aria-label="{{ photo.angle|capfirst }}{% if photo.angle %} · {% endif %}{{ photo.caption }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+        <img src="{{ photo.url }}" data-crop="{{ photo.crop|default:'' }}" alt="" loading="lazy">
+      </button>
+      {% endfor %}
+      {% if used_photos|length > 1 %}<button type="button" class="gallery-arrow" data-photo-step="1" aria-label="Next photo" hidden>→</button>{% endif %}
+    </div>
+    <dialog id="zoom" aria-label="Enlarged unit photo">
+      <form method="dialog"><button autofocus>Close image</button></form>
+      <img alt="">
+    </dialog>
+    {% if p.demo %}<p><small>{% if used_photos.0.image %}Uploaded unit photos. Condition details are demo data.{% else %}Illustrative photos and sample condition details for this demo listing.{% endif %}</small></p>{% endif %}
+  {% else %}
+    <p>{% if p.demo %}Photos are unavailable for this demo listing.{% else %}Photos of this unit have yet to be uploaded.{% endif %}</p>
+  {% endif %}
+{% if missing_angles %}<p><small>Unit photos awaiting upload: {{ missing_angles|join:", " }}.</small></p>{% endif %}
+</section>

@@ -1,0 +1,27 @@
+{% load prices %}{% with p=result.phone %}
+<article class="new-phone-row" data-unit="{{ p.pk }}">
+  <a class="new-phone-photo" href="{{ result.url }}" aria-label="Inspect {{ p.model }}">
+    {% if p.cover %}<img src="{{ p.cover }}" alt="{{ p.model }} in {{ p.colour }}" loading="lazy">{% endif %}
+  </a>
+  <div class="new-phone-meta">
+    <p class="new-phone-label">{{ p.brand }} · New{% if p.demo %} · Demo listing{% endif %}</p>
+    <h2><a href="{{ result.url }}">{{ p.model }}</a></h2>
+    <p>{{ p.storage }} · {{ p.colour }}</p>
+    <p class="new-phone-price"><strong data-price data-format-inr>₹{{ p.price|inr }}</strong>{% if p.discount %} <del>₹{{ p.original_price|inr }}</del>{% endif %}</p>
+    <p><span data-state>{{ p.get_state_display }}</span>{% if p.demo %} · Demo checkout{% endif %}</p>
+    {% if result.colours %}
+    <nav class="finish-dots" aria-label="{{ p.model }} colours">
+      {% for colour in result.colours %}
+      <a href="{{ colour.url }}" data-colour="{{ colour.key }}" aria-label="{{ colour.name }}" title="{{ colour.name }}"{% if colour.name == p.colour %} aria-current="true"{% endif %}><span></span></a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+    <div class="new-phone-actions">
+      {% if p.quantity %}
+      <form action="/cart/add/{{ p.pk }}/" method="post">{% csrf_token %}<button data-buy>Add to cart</button></form>
+      {% endif %}
+      <a href="{{ result.url }}">Choose options →</a>
+    </div>
+  </div>
+</article>
+{% endwith %}

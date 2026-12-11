@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static prices %}
+{% block title %}Review your order{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'market/purchase.css' %}">
+<div class="purchase-page">
+  <nav class="shop-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="{% url 'discover' %}#deals">Phones</a><span aria-hidden="true">/</span><span aria-current="page">Cart</span></nav>
+  <h1>Your cart</h1>
+  {% if rows %}
+  <div class="shop-cart">
+    <div class="cart-units">
+      {% for key,p,opts,price in rows %}
+      <article class="cart-unit">
+        {% if p.published and p.cover %}<a class="cart-photo" href="{% url 'detail' key %}"><img src="{{ p.cover }}" alt="{{ p.model }} in {{ p.colour }}" width="190" height="135"></a>{% endif %}
+        <div>
+          <small class="shop-muted">Unit {{ key }}{% if p.demo %} · Sample listing{% endif %}</small>
+          <h2>{% if p.published %}<a href="{% url 'detail' key %}">{{ p.model }}</a>{% else %}{{ p.model|default:"Removed phone" }}{% endif %}</h2>
+          {% if p %}<p>{{ p.colour }} · {{ p.storage }} · {{ p.grade }} · {{ p.get_state_display }}</p>{% endif %}
+          {% if p.reserved_by_id and p.reserved_by_id == user.pk %}<p>Held for you until {{ p.hold_until|date:"H:i T" }}</p>{% endif %}
+          {% if opts.kit or opts.warranty %}<p>{% if opts.kit %}Essentials kit{% endif %}{% if opts.kit and opts.warranty %} · {% endif %}{% if opts.warranty %}Extended demo cover{% endif %}</p>{% endif %}
+          <strong>₹{{ price|inr }}</strong>
+          <form method="post" action="/cart/remove/{{ key }}/">{% csrf_token %}<button class="shop-link-button" aria-label="Remove {{ p.model|default:'phone' }} from cart">Remove</button></form>
+        </div>
+      </article>
+      {% endfor %}
+      <a class="shop-text-link" href="{% url 'discover' %}#deals">Continue shopping</a>
+    </div>
+    <aside class="cart-summary">
+      <h2>Order summary</h2>
+      <p class="cart-total"><span>Total</span><strong>₹{{ total|inr }}</strong></p>
+      <p class="shop-muted">Demo checkout records an order. No payment or shipping.</p>
+      {% if available %}
+        {% if user.is_authenticated %}
+        <form method="post" action="/checkout/">{% csrf_token %}<input type="hidden" name="key" value="{{ key }}">
+          {% if not public_demo %}<label><input type="checkbox" name="email_updates"> Email me order confirmations and updates</label>{% endif %}
+          <button class="shop-primary" type="submit">Place demo order</button>
+        </form>
+        <form method="post" action="/cart/hold/">{% csrf_token %}<button class="shop-secondary" type="submit">Hold for 5 minutes</button></form>
+        {% else %}
+        <a class="shop-primary" href="/login/?next=/cart/">{% if public_demo %}Continue to demo checkout{% else %}Sign in to check out{% endif %}</a>
+        {% endif %}
+      {% else %}
+      <p>Remove unavailable units before checkout.</p>
+      {% endif %}
+    </aside>
+  </div>
+  {% else %}
+  <section class="shop-panel cart-empty"><h2>Your cart is empty</h2><a class="shop-primary" href="{% url 'discover' %}#deals">Browse phones</a></section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{
+  "name": "aperture-phone-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "build:showroom": "node build-showroom.cjs"
+  },
+  "dependencies": {
+    "bullmq": "^5.60.0",
+    "framer-motion": "^12.23.0",
+    "gsap": "^3.13.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/three": "^0.180.0",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.9.0"
+  }
+}

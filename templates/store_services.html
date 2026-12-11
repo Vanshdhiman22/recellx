@@ -1,0 +1,37 @@
+<section id="choose-market" class="shell store-services" aria-label="Shop, sell or exchange">
+  <div class="services-layout">
+    <div class="services-shop">
+      <div>
+        <h2>Shop phones</h2>
+        <div class="services-collections">
+          <a href="{% url 'phones_new' %}">New phones <span aria-hidden="true">↗</span></a>
+          <a href="{% url 'phones_refurbished' %}">Refurbished phones <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="services-art services-art-shop">
+        <img src="/images/official-iphone-air-finish-select-skyblue-202509_GEO_EMEA.webp" width="160" height="160" loading="lazy" alt="">
+        <img class="services-galaxy" src="/images/official-galaxy-s26-ultra-cobalt-violet-light.webp" width="160" height="160" loading="lazy" alt="">
+      </div>
+    </div>
+    <a class="services-action" href="/sell/" aria-labelledby="services-sell">
+      <div><h2 id="services-sell">Sell your phone</h2><p>Get an estimate</p></div>
+      <div class="services-art services-art-sell">
+        <img src="/images/official-iphone-17e-finish-select-softpink-202603.webp" width="160" height="160" loading="lazy" alt="">
+      </div>
+      <span class="services-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="services-action" href="{% url 'discover' %}?intent=exchange#deals" aria-labelledby="services-exchange">
+      <div><h2 id="services-exchange">Exchange a phone</h2><p>Put its value towards an upgrade</p></div>
+      <div class="services-art services-art-exchange">
+        <img class="services-flip" src="/images/AR-106.webp" width="160" height="160" loading="lazy" alt="">
+        <img src="/images/official-iphone-17-finish-select-sage-202509_GEO_EMEA.webp" width="160" height="160" loading="lazy" alt="">
+      </div>
+      <span class="services-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="services-shortcuts">
+    <a class="text-link" href="#shop">Browse all phones <span aria-hidden="true">↓</span></a>
+    <a class="text-link" href="{% url 'phone_finder' %}">Find my phone <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href="#support">Visit our store <span aria-hidden="true">↓</span></a>
+  </div>
+</section>

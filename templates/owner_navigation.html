@@ -1,0 +1,7 @@
+{% if request.owner_training %}<p class="training-label">Training workspace · Sample data · Changes saved locally</p>{% endif %}
+<nav class="erp-nav" aria-label="Owner workspace">
+<a href="{% url 'owner_desk' %}">Inventory</a>
+{% if perms.auth.view_user and perms.market.view_subscription %}<a href="{% url 'owner_customers' %}">Customers &amp; interest</a>{% endif %}
+{% if perms.market.view_order %}<a href="{% url 'owner_payments' %}">Payments ledger</a>{% endif %}
+{% if perms.market.view_delivery %}<a href="{% url 'stock_automation' %}">Notification log</a>{% endif %}
+{% if perms.market.view_storelead %}<a href="/admin/market/storelead/">Enquiries &amp; visits</a>{% endif %}</nav>

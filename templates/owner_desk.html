@@ -1,0 +1,20 @@
+{% extends "admin/base_site.html" %}{% load prices %}
+{% block title %}Inventory & notifications | ReCellx{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="/static/market/owner.css">{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="/admin/">Owner desk</a> › Inventory &amp; notifications</div>{% endblock %}
+{% block content %}
+<main class="owner-workspace"><div class="owner-heading"><div><h1>Store operations</h1><p>Publish a phone to queue matching stock alerts. Review delivery activity and follow up on customer enquiries.</p></div>
+{% if preview %}<button class="owner-primary" disabled>+ Add stock</button>{% elif perms.market.add_device %}<a class="owner-primary" href="{% url 'admin:market_device_add' %}">+ Add phone &amp; upload media</a>{% endif %}</div>
+{% include "owner_navigation.html" %}
+<div class="desk-stats"><div><small>Available stock</small><strong>{{ summary.available }}</strong></div><div><small>Draft units</small><strong>{{ summary.drafts }}</strong></div>{% if perms.market.view_subscription %}<div><small>Opted-in subscribers</small><strong>{{ summary.subscribers }}</strong></div>{% endif %}{% if perms.market.view_order %}<div><small>Orders on file</small><strong>{{ summary.orders }}</strong></div>{% endif %}</div>
+{% if preview %}<p class="owner-note">Dashboard preview · <a href="http://127.0.0.1:8874/admin/owner/">Try the interactive training desk</a>. <a href="/admin/login/?next=/admin/owner/">Sign in to manage stock and notifications</a>.</p>{% elif mode == 'demo' %}<p class="owner-note">Demo delivery · The worker simulates alerts locally.</p>{% endif %}
+<h2>Stock register</h2><form method="get" class="owner-search"><label for="q">Search inventory</label><input id="q" name="q" value="{{ query }}" placeholder="Model, brand or unit ID"><button>Search</button>{% if query %}<a href="{% url 'owner_desk' %}">Clear</a>{% endif %}</form>
+{% for row in rows %}<article class="owner-unit">{% with p=row.phone %}
+<div>{% if p.cover %}<img src="{{ p.cover }}" alt="" loading="lazy">{% endif %}</div>
+<div><small>{{ p.unit }} · {% if not p.published %}Draft{% else %}{{ p.get_state_display }}{% endif %}</small><h2>{{ p.model }}</h2><p>{{ p.storage }} · {{ p.get_condition_display }} · ₹{{ p.price|inr }}</p>{% if preview %}<a href="{% url 'detail' p.pk %}">Inspect phone</a>{% else %}<a href="{% url 'admin:market_device_change' p.pk %}">View inventory record</a>{% endif %}</div>
+<div class="owner-audience"><strong>{{ row.audience }} matching subscriber{{ row.audience|pluralize }}</strong>
+{% if preview %}<p><button class="owner-primary" disabled>Notify subscribers</button></p>{% elif row.event.notified_at %}<p>Announcement queued · {{ row.event.notified_at }}</p>{% elif p.published and p.state == 'available' and perms.market.change_delivery %}
+<form method="post" action="{% url 'owner_notify' p.pk %}">{% csrf_token %}<input type="hidden" name="event" value="{{ row.event.pk|default:'0' }}"><button class="owner-primary" {% if not row.audience %}disabled{% endif %}>Notify subscribers</button></form>{% endif %}
+{% for item in row.counts %}<small>{{ item.n }} {{ item.status }} </small>{% endfor %}</div>{% endwith %}</article>{% empty %}<p>No units match your search.</p>{% endfor %}
+{% if page.has_other_pages %}<nav class="owner-nav">{% if page.has_previous %}<a href="?q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+</main>{% endblock %}

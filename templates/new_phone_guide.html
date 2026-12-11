@@ -1,0 +1,30 @@
+<section id="bench" class="new-buying-guide" aria-labelledby="new-buying-guide-title">
+  <div class="new-guide-intro">
+    <h2 id="new-buying-guide-title">New Phone Buying Guide</h2>
+    <p>Compare storage, screen size and what comes in the box before you choose a new phone.</p>
+    <a class="action" href="{% url 'catalog' %}">Shop new phones</a>
+    <a class="action" href="{% url 'phone_finder' %}">Find my phone</a>
+  </div>
+  <div class="new-guide-topics">
+    <details name="new-phone-guide" data-guide-topic="storage" open>
+      <summary>How much storage do I need?</summary>
+      <p>Check how much space your current phone uses. Leave extra room if you keep games, videos or photos on the device. Compare the exact storage options on each product page.</p>
+    </details>
+    <details name="new-phone-guide" data-guide-topic="display">
+      <summary>Which screen size should I choose?</summary>
+      <p>Look at the phone’s width and weight as well as screen size. A narrower phone is easier to grip, while a larger screen gives you more room to read, watch and type.</p>
+    </details>
+    <details name="new-phone-guide" data-guide-topic="accessories">
+      <summary>What comes with the phone?</summary>
+      <p>Check the listing for included accessories and warranty coverage. If you plan to reuse a charger or cable, confirm it works with the model’s charging port.</p>
+    </details>
+  </div>
+  <div class="new-guide-preview" aria-label="Phone examples">
+    {% for phone in guide_phones %}
+    <a class="guide-handset" href="{{ phone.url }}" data-guide-phone="{{ phone.topic }}" aria-label="Inspect {{ phone.model }}">
+      <img src="{{ phone.finish.image }}" alt="{{ phone.model }} in {{ phone.finish.name }}" loading="lazy">
+      <span><strong>{{ phone.model }}</strong><span>Inspect phone →</span></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

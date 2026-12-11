@@ -1,0 +1,85 @@
+{% load static prices %}
+<!doctype html>
+<html lang="en-IN" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Buy, sell or exchange smartphones with ReCellX in Santacruz East, Mumbai.">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
+  <title>Buy, sell and exchange phones in Mumbai · ReCellX</title>
+  <link rel="stylesheet" href="{% static 'market/landing.css' %}">
+  <script src="{% static 'market/landing-wave.js' %}" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="logo" href="{% url 'home' %}">ReCell<span>X</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="/sell/">Sell</a>
+      <a href="#support">Visit us</a>
+    </nav>
+    <a class="store-link" href="#support">Santacruz East, Mumbai <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="content">
+    {% if cfg.banner and not cfg.banner|slice:":4" == "Demo" %}<p class="wrap announcement">{{ cfg.banner }}</p>{% endif %}
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow" data-enter>SMARTPHONE STORE · MUMBAI</span>
+        <h1 id="hero-title" data-enter>Find your<br>next <em>phone.</em></h1>
+        <p data-enter>Shop new, refurbished and pre-owned phones. Check each unit’s condition and price before you reserve it.</p>
+        <nav class="journeys" aria-label="Choose your journey" data-enter>
+          <a class="button primary" href="#shop">Buy phones <span aria-hidden="true">↗</span></a>
+          <a class="button outline" href="/sell/">Sell your phone</a>
+          <a class="button outline" href="{% url 'discover' %}?intent=exchange#deals">Exchange</a>
+        </nav>
+        <a class="finder" href="{% url 'phone_finder' %}">Not sure what to pick? <strong>Find my phone <span aria-hidden="true">↗</span></strong></a>
+      </div>
+      <div class="hero-photo" data-visual>
+        <canvas class="hero-wave" aria-hidden="true"></canvas>
+        <div class="spotlight-heading"><span>iPhone 16</span><small>Teal finish</small></div>
+        <button class="motion-toggle" type="button" hidden aria-pressed="false">Pause motion</button>
+        <img src="/images/official-iphone-16-teal-select-202409.webp" width="667" height="723" alt="Front and back of the iPhone 16 in Teal" fetchpriority="high">
+        <a href="{% url 'phone_lineup' %}" class="finish-link">Explore iPhone 16 colours <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="shop" class="wrap shop">
+      <div class="section-head">
+        <div><h2>Find a deal that fits.</h2><p>Start with your budget and preferred condition.</p></div>
+        <a href="{% url 'discover' %}#deals">See all phones <span aria-hidden="true">↗</span></a>
+      </div>
+      <form class="filters" action="{% url 'discover' %}#deals" method="get">
+        <label>Category<select name="category"><option value="">All categories</option>{% for key, choice in categories %}<option value="{{ key }}">{{ choice.0 }}</option>{% endfor %}</select></label>
+        <label>Budget<select name="budget"><option value="">Any budget</option>{% for value, label in budgets %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
+        <button class="button primary" type="submit">Find phones <span aria-hidden="true">↗</span></button>
+      </form>
+      {% if picks %}
+      <h3 class="picks-title">Explore the collection</h3>
+      <div class="phones">
+        {% for phone in picks %}
+        <a class="phone" href="{% url 'detail' phone.pk %}">
+          <div class="phone-image">{% if phone.cover %}<img src="{{ phone.cover }}" loading="lazy" width="420" height="280" alt="{{ phone.model }} in {{ phone.colour }}">{% else %}<span>Unit photos pending</span>{% endif %}</div>
+          <div class="phone-info">
+            <small>{% if phone.demo %}Sample listing · {% endif %}{% if phone.certified %}Certified {% endif %}{{ phone.get_condition_display }}</small>
+            <h4>{{ phone.model }} <span aria-hidden="true">↗</span></h4>
+            <p>{{ phone.storage }} · {{ phone.grade }} · {{ phone.battery }}% battery</p>
+            <strong>₹{{ phone.price|inr }}</strong>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+    <section class="wrap next">
+      <div class="alert">
+        <h2>Waiting for a specific phone?</h2>
+        <p>Tell us the model, storage, condition and budget you’re after.</p>
+        <a class="button primary" href="/stock-alerts/">Set a stock alert <span aria-hidden="true">↗</span></a>
+      </div>
+      {% include "store_location.html" %}
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="logo" href="{% url 'home' %}">ReCell<span>X</span></a><a href="/showroom/">Animated showroom <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static prices %}
+{% block title %}{{ p.model }} · {{ p.colour }} · {{ p.storage }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'market/purchase.css' %}">
+<link rel="stylesheet" href="{% static 'market/specular-button.css' %}">
+<script src="{% static 'market/specular-button.js' %}" defer></script>
+<div class="purchase-page">
+  <nav class="shop-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="{% url 'discover' %}#deals">Phones</a><span aria-hidden="true">/</span><span aria-current="page">{{ p.model }}</span></nav>
+  <article class="shop-product" data-unit="{{ p.pk }}">
+    <div class="shop-media">
+      {% if official_photo %}
+      <img class="shop-hero-photo" src="{{ official_photo }}" alt="{{ p.model }} in {{ p.colour }}" width="667" height="723">
+      <p class="shop-muted">Manufacturer photo · Sample listing</p>
+      {% else %}
+      {% include "used_unit_gallery.html" %}
+      {% endif %}
+      {% if p.inspection_video %}
+      <details class="shop-disclosure"><summary>Watch this unit’s inspection video</summary><video controls playsinline preload="metadata" aria-label="Inspection video for {{ p.model }}" src="{{ p.inspection_video.url }}"></video></details>
+      {% endif %}
+    </div>
+    <div class="shop-summary">
+      <div class="shop-labels">
+        <span>{% if p.certified %}Certified refurbished{% else %}{{ p.get_condition_display }}{% endif %}</span>
+        {% if p.demo %}<span>Sample listing</span>{% endif %}
+        {% if p.packaging %}<span>{{ p.get_packaging_display }}</span>{% endif %}
+      </div>
+      <h1>{{ p.model }}</h1>
+      <p class="shop-muted">{{ p.colour }} · {{ p.storage }} · Unit {{ p.pk }}</p>
+      <div class="shop-price"><strong data-price>₹{{ p.price|inr }}</strong>{% if p.discount %}<del>₹{{ p.original_price|inr }}</del>{% endif %}</div>
+      <p class="shop-availability"><strong data-state>{{ p.get_state_display }}</strong> <span>· <span data-quantity>{{ p.quantity }}</span> available</span></p>
+      <dl class="shop-facts">
+        <div><dt>Condition</dt><dd>{% if p.condition == "new" %}{{ p.get_condition_display }}{% else %}{{ p.grade }}{% endif %}</dd></div>
+        <div><dt>Battery capacity</dt><dd>{{ p.battery }}%</dd></div>
+        <div><dt>Warranty</dt><dd>{{ p.warranty|default:"Ask the store" }}</dd></div>
+      </dl>
+
+      <form class="unit-order shop-order" data-phone-price="{{ p.price }}" method="post" action="{% url 'add_cart' p.pk %}">
+        {% csrf_token %}
+        <details class="shop-disclosure">
+          <summary>Optional extras</summary>
+          <label><input type="checkbox" name="kit" data-charge="{{ kit_price }}"> Essentials kit <strong>+₹{{ kit_price|inr }}</strong></label>
+          <label><input type="checkbox" name="warranty" data-charge="{{ cover_price }}"> Extended demo cover <strong>+₹{{ cover_price|inr }}</strong></label>
+        </details>
+        <div class="shop-buybar">
+          <div class="shop-total"><span>Selected total</span><strong data-order-total aria-live="polite">₹{{ p.price|inr }}</strong></div>
+          <button class="shop-secondary" type="submit" name="purchase_intent" value="add" data-buy {% if not p.quantity %}disabled{% endif %}>Add to cart</button>
+          <button class="shop-primary specular-button" type="submit" name="purchase_intent" value="buy" data-buy {% if not p.quantity %}disabled{% endif %}>Buy now</button>
+        </div>
+      </form>
+      <div class="shop-links">
+        <a href="/cart/">View cart</a>
+        {% if p.quantity %}<a data-reserve href="{% url 'store_enquiry' 'reservation' %}?unit={{ p.pk }}">View reservation terms</a>{% endif %}
+        <a href="/sell?upgrade={{ p.pk }}">Calculate exchange</a>
+        {% if user.is_authenticated %}
+        <form method="post" action="/favourite/{{ p.pk }}/">{% csrf_token %}<button class="shop-link-button">{% if saved %}Remove from wishlist{% else %}Save to wishlist{% endif %}</button></form>
+        {% else %}<a href="/login/?next={{ request.path|urlencode }}">Sign in to save</a>{% endif %}
+      </div>
+      {% if variants %}
+      <section class="shop-variants" aria-labelledby="variant-title">
+        <h2 id="variant-title">Other available units</h2>
+        <div>{% for unit in variants %}<a href="{% url 'detail' unit.pk %}"><strong>{{ unit.colour }} · {{ unit.storage }}</strong><small>{% if unit.condition != "new" %}{{ unit.grade }} · {% endif %}₹{{ unit.price|inr }}</small></a>{% endfor %}</div>
+      </section>
+      {% endif %}
+    </div>
+  </article>
+
+  <div class="shop-info">
+    <section class="shop-panel">
+      <h2>Condition and inspection</h2>
+      {% if p.wear %}<p>{{ p.wear }}</p>{% endif %}
+      <dl class="shop-specs">
+        <div><dt>Display</dt><dd>{{ p.get_display_test_display }}</dd></div>
+        <div><dt>Camera</dt><dd>{{ p.get_camera_test_display }}</dd></div>
+        <div><dt>Speaker</dt><dd>{{ p.get_speaker_test_display }}</dd></div>
+        {% if p.other_tests %}<div><dt>Other checks</dt><dd>{{ p.other_tests }}</dd></div>{% endif %}
+        <div><dt>Repair history</dt><dd>{{ p.repairs|default:"Details pending" }}</dd></div>
+      </dl>
+    </section>
+    <section class="shop-panel">
+      <h2>Specifications and box contents</h2>
+      <dl class="shop-specs">
+        <div><dt>RAM / storage</dt><dd>{{ p.ram }} / {{ p.storage }}</dd></div>
+        <div><dt>Colour</dt><dd>{{ p.colour }}</dd></div>
+        <div><dt>Age</dt><dd>{{ p.age_months }} months</dd></div>
+        <div><dt>Original bill</dt><dd>{{ p.bill|yesno:"Available,Unavailable" }}</dd></div>
+        <div><dt>Box &amp; accessories</dt><dd>{{ p.accessories|default:"Ask the store" }}</dd></div>
+      </dl>
+    </section>
+    <section class="shop-panel">
+      <h2>Payment and finance</h2>
+      <p>{{ p.payment_benefits|default:"Ask the store about UPI, direct payment and bank transfer options." }}</p>
+      <p>{{ p.finance_options|default:"Ask about Bajaj Finance or other EMI availability for this unit." }}</p>
+      <p>Have hometown address documents? Finance eligibility depends on the partner’s KYC checks.</p>
+      <a class="shop-text-link" href="{% url 'store_enquiry' 'finance' %}?unit={{ p.pk }}">Enquire about finance</a>
+    </section>
+    <section class="shop-panel">
+      <h2>Visit ReCellX</h2>
+      <p>Opposite T.P. Bus Depot, Sen Nagar, Santacruz East, Mumbai.</p>
+      <div class="shop-links"><a href="{% url 'store_enquiry' 'visit' %}?unit={{ p.pk }}">Request a store visit</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Sen+Nagar+Opposite+T.P.+Bus+Depot+Santacruz+East+Mumbai">Get directions</a><a href="{% url 'store_enquiry' 'buy' %}?unit={{ p.pk }}">Ask about this phone</a></div>
+      {% if cfg.support_number %}<a class="shop-text-link" href="https://wa.me/{{ cfg.support_number }}?text=Enquiry%20about%20{{ p.unit }}">WhatsApp the store</a>{% endif %}
+      <a class="shop-text-link" href="/stock-alerts/?maximum={{ p.price }}&amp;brand={{ p.brand|urlencode }}&amp;model={{ p.model|urlencode }}">Get alerts for similar phones</a>
+    </section>
+  </div>
+  <section class="shop-related"><h2>Related available phones</h2><div class="tiles">{% for p in related %}{% include "card.html" %}{% empty %}<p>No other units available.</p>{% endfor %}</div></section>
+</div>
+{% endblock %}

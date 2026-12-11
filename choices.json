@@ -1,0 +1,192 @@
+{
+  "screen": [
+    [
+      "unknown",
+      "Not checked",
+      null
+    ],
+    [
+      "clear",
+      "Clear glass, touch works",
+      1
+    ],
+    [
+      "scratches",
+      "Light scratches visible at an angle",
+      0.92
+    ],
+    [
+      "cracked",
+      "Cracked glass, touch still works",
+      0.72
+    ],
+    [
+      "fault",
+      "Dark patches, lines or touch problems",
+      0.46
+    ]
+  ],
+  "appleBattery": [
+    [
+      "unknown",
+      "Capacity unknown",
+      null
+    ],
+    [
+      "excellent",
+      "90–100% capacity",
+      1
+    ],
+    [
+      "good",
+      "80–89% capacity",
+      0.92
+    ],
+    [
+      "service",
+      "Below 80% or service message",
+      0.75
+    ]
+  ],
+  "samsungBattery": [
+    [
+      "unknown",
+      "Not checked",
+      null
+    ],
+    [
+      "normal",
+      "Normal battery life",
+      1
+    ],
+    [
+      "drain",
+      "Runs down unusually quickly",
+      0.86
+    ],
+    [
+      "shutdown",
+      "Shuts down with charge remaining",
+      0.69
+    ]
+  ],
+  "charge": [
+    [
+      "unknown",
+      "Not checked",
+      null
+    ],
+    [
+      "normal",
+      "Charges consistently",
+      1
+    ],
+    [
+      "intermittent",
+      "Disconnects or stops early",
+      0.83
+    ],
+    [
+      "dead",
+      "Will not charge",
+      0.62
+    ]
+  ],
+  "bodyGrade": [
+    [
+      "excellent",
+      "Excellent",
+      1
+    ],
+    [
+      "wear",
+      "Light wear",
+      0.93
+    ],
+    [
+      "dented",
+      "Dented",
+      0.8
+    ]
+  ],
+  "working": [
+    [
+      "working",
+      "Fully working",
+      1
+    ],
+    [
+      "fault",
+      "Some faults",
+      0.72
+    ],
+    [
+      "dead",
+      "Will not turn on",
+      0.27
+    ]
+  ],
+  "access": [
+    [
+      "both",
+      "Box and cable",
+      1
+    ],
+    [
+      "cable",
+      "Cable only",
+      0.98
+    ],
+    [
+      "none",
+      "Phone only",
+      0.95
+    ]
+  ],
+  "hinge": [
+    [
+      "smooth",
+      "Opens smoothly",
+      1
+    ],
+    [
+      "stiff",
+      "Stiff hinge",
+      0.84
+    ],
+    [
+      "damaged",
+      "Damaged hinge",
+      0.5
+    ]
+  ],
+  "memory": [
+    [
+      "128",
+      "128 GB",
+      0.93
+    ],
+    [
+      "256",
+      "256 GB",
+      1
+    ],
+    [
+      "512",
+      "512 GB",
+      1.12
+    ]
+  ],
+  "slot": [
+    [
+      "morning",
+      "10 am – 1 pm",
+      1
+    ],
+    [
+      "afternoon",
+      "2 pm – 5 pm",
+      1
+    ]
+  ]
+}

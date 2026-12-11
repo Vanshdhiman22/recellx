@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load prices %}
+{% block title %}New phone showroom{% endblock %}
+{% block content %}
+<div class="new-showroom">
+  <div id="phone-turntable">
+    <h1>Explore new phones</h1>
+    {% if arrivals %}{% with phone=arrivals.0 %}
+    <img class="turntable-fallback" src="{{ phone.cover }}" alt="{{ phone.model }} in {{ phone.colour }}">
+    <p>{{ phone.model }} · {{ phone.storage }}{% if phone.demo %} · Demo listing{% endif %}</p>
+    <a class="action" href="{% url 'detail' phone.pk %}">View this phone</a>
+    {% endwith %}{% else %}<p>New stock is currently unavailable.</p>{% endif %}
+    <a href="{% url 'catalog' %}">All new phones</a>
+  </div>
+</div>
+<section class="budget-panel" id="budget" aria-labelledby="budget-title">
+  <div>
+    <h2 id="budget-title">Working with a smaller budget?</h2>
+    <p>Explore refurbished units and compare their condition, battery and repair details before you buy.</p>
+    {% if lowest_refurbished %}
+    <p><strong>From ₹{{ lowest_refurbished.price|inr }}</strong>{% if lowest_refurbished.demo %} · Demo pricing{% endif %}</p>
+    {% endif %}
+  </div>
+  {% include "refurb_cta.html" %}
+</section>
+<section id="bench"><a href="{% url 'phone_guide' %}#bench">Used phone inspection guide &rarr;</a></section>
+{% include "sections.html" %}
+{{ showroom|json_script:"showroom-data" }}
+<script type="module" src="{% url 'showroom_asset' 'showroom.js' %}"></script>
+{% endblock %}

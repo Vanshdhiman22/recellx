@@ -1,0 +1,6 @@
+{% load prices %}
+<section class="unit-services"><h2>Inspect this unit</h2><p>{{p.get_condition_display}}{% if p.packaging %} · {{p.get_packaging_display}}{% endif %}{% if p.certified %} · Certified refurbished{% endif %}{% if p.steal_deal %} · Exclusive steal deal{% endif %}</p>
+<dl><dt>Display</dt><dd>{{p.get_display_test_display}}</dd><dt>Camera</dt><dd>{{p.get_camera_test_display}}</dd><dt>Speaker</dt><dd>{{p.get_speaker_test_display}}</dd>{% if p.other_tests %}<dt>Other checks</dt><dd>{{p.other_tests}}</dd>{% endif %}</dl>
+{% if p.quantity %}<a class="action" href="/store/request/reservation/?unit={{p.pk}}">Reserve this unit →</a>{% endif %}
+<p><a href="/sell?upgrade={{p.pk}}">Exchange your old phone and upgrade for less →</a></p>
+<h3>Payment &amp; finance</h3><p>{{p.payment_benefits|default:"Ask the store about UPI, direct payment and bank transfer options."}}</p><p>{{p.finance_options|default:"Ask about Bajaj Finance or other EMI availability for this unit."}}</p><p>Have hometown address documents? Enquire about finance. Acceptance depends on the partner’s KYC and eligibility checks.</p><a href="/store/request/finance/?unit={{p.pk}}">Enquire about finance</a> · <a href="/store/request/buy/?unit={{p.pk}}">Ask about this phone</a></section>

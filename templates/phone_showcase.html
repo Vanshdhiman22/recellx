@@ -1,0 +1,53 @@
+{% load prices %}
+<section class="shell phone-showcase" aria-labelledby="showcase-heading">
+  <div class="showcase-heading">
+    <div class="showcase-heading-copy">
+      <h1 id="showcase-heading">Find your next phone</h1>
+      <a class="showcase-store" href="#support">Santacruz East, Mumbai <span aria-hidden="true">↗</span></a>
+    </div>
+    <form class="showcase-search" action="{% url 'home' %}#shop" method="get" role="search" aria-label="Quick phone search">
+      <label for="showcase-query">Search by model or brand</label>
+      <div>
+        <input id="showcase-query" type="search" name="q" maxlength="100" placeholder="e.g. iPhone 16 or Samsung">
+        <button class="primary" type="submit">Search</button>
+      </div>
+    </form>
+    <nav class="showcase-actions" aria-label="Phone shopping options">
+      <a class="primary" href="#choose-market">Shop phones <span aria-hidden="true">↓</span></a>
+      <a href="/sell/">Sell your phone <span aria-hidden="true">↗</span></a>
+      <a href="{% url 'discover' %}?intent=exchange#deals">Exchange <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+  {% if showcase %}
+  <div class="showcase-stage" data-phone-showcase>
+    <div class="showcase-window">
+    <div class="showcase-reel" style="--phone-count:{{ showcase|length }}">
+    <ul class="showcase-lineup" aria-label="Featured phones">
+      {% for item in showcase %}{% with phone=item.phone %}
+      <li style="--position:{{ forloop.counter0 }}"{% if forloop.counter == showcase_position %} class="showcase-lead"{% endif %}>
+        <a class="showcase-device" href="{% url 'detail' phone.pk %}" data-showcase-unit="{{ phone.pk }}" draggable="false"
+           aria-label="View {{ phone.model }}, {{ phone.get_condition_display }}, {{ phone.storage }}{% if phone.demo %}, sample listing{% endif %}">
+          <div class="showcase-image">
+            <img src="{{ item.cover }}" width="260" height="300" alt="" draggable="false"{% if forloop.counter == showcase_position %} fetchpriority="high"{% endif %}>
+            <span class="showcase-open-hint" aria-hidden="true">Open details ↗</span>
+          </div>
+          <span>{{ phone.model }}</span>
+        </a>
+      </li>
+      {% endwith %}{% endfor %}
+    </ul>
+    </div>
+    </div>
+    <p class="browse-status" role="status" data-showcase-status></p>
+    {% for item in showcase %}{% with phone=item.phone %}
+    <div class="showcase-summary" data-showcase-summary="{{ phone.pk }}"{% if forloop.counter != showcase_position %} hidden{% endif %}>
+      <div>
+        <p class="showcase-model">{{ phone.model }}</p>
+        <p class="showcase-condition">{{ phone.get_condition_display }} · {{ phone.storage }}{% if phone.condition == 'refurbished' %} · {{ phone.battery }}% battery · {{ phone.grade }} condition{% endif %}{% if phone.demo %} · Demo price{% endif %}</p>
+      </div>
+      <a class="showcase-price" href="{% url 'detail' phone.pk %}" aria-label="View {{ phone.model }} details, ₹{{ phone.price|inr }}"><strong>₹{{ phone.price|inr }}</strong><span>View details <span aria-hidden="true">↗</span></span></a>
+    </div>
+    {% endwith %}{% endfor %}
+  </div>
+  {% endif %}
+</section>

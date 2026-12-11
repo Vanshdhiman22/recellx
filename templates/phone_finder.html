@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Find my phone{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/market/finder.css">
+<section class="phone-finder">
+  <div class="phone-finder-intro">
+    <h1>Find my phone</h1>
+    <p>Four quick choices. Up to three phones that fit your budget and the way you use them.</p>
+    <div class="finder-art" aria-hidden="true"><img src="/images/official-iphone-16-teal-select-202409.webp" alt=""></div>
+  </div>
+  <form method="get" action="{% url 'phone_finder' %}#phone-matches" class="phone-finder-form" id="finder-quiz">
+    <p id="finder-progress" aria-live="polite" hidden></p>
+    <progress id="finder-meter" max="4" value="1" aria-label="Quiz progress" hidden></progress>
+    <div data-step>
+      <label for="{{ form.budget.id_for_label }}">How much would you like to spend?</label>
+      <p>Choose a limit or enter your own amount in rupees.</p>{{ form.budget }}{{ form.budget.errors }}
+      <div id="budget-presets" hidden><button type="button" data-budget="30000">₹30,000</button><button type="button" data-budget="50000">₹50,000</button><button type="button" data-budget="75000">₹75,000</button><button type="button" data-budget="">Open budget</button></div>
+    </div>
+    {% for field in quiz_fields %}
+    <fieldset data-step><legend>{{ field.label }}</legend>
+      {% for choice in field %}<label class="answer-card">{{ choice.tag }}<span>{{ choice.choice_label }}</span></label>{% endfor %}
+      {{ field.errors }}
+    </fieldset>
+    {% endfor %}
+    <div class="quiz-actions">
+      <button type="button" id="finder-back" hidden>Back</button>
+      <button type="button" id="finder-next" hidden>Continue</button>
+      <button type="submit">Find matching phones</button>
+    </div>
+  </form>
+</section>
+{% if form.is_bound %}
+<section id="phone-matches" aria-labelledby="phone-matches-title">
+  {% if form.errors %}
+  <h2 id="phone-matches-title">Check your choices</h2>
+  {% elif matches %}
+  <h2 id="phone-matches-title">Your matches</h2>
+  <div class="tiles">
+    {% for match in matches %}
+    <div class="phone-match">
+      <p class="match-reason">{{ match.reason }}</p>
+      {% include "card.html" with p=match.phone %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <h2 id="phone-matches-title">No matching phones</h2>
+  <p>Try a different priority, choose any condition, or adjust your budget.</p>
+  {% endif %}
+</section>
+{% endif %}
+<script src="/static/market/finder.js?v=picker" defer></script>
+{% endblock %}

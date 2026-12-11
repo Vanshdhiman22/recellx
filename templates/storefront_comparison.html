@@ -1,0 +1,21 @@
+{% load prices %}
+{% if missing_count %}<p class="compare-note">{{ missing_count }} selected unit{{ missing_count|pluralize }} no longer available.</p>{% endif %}
+{% if comparison %}
+<div class="compare-columns">
+  {% for unit in comparison %}
+  <article class="compare-unit">
+    {% if unit.cover %}<img src="{{ unit.cover }}" width="220" height="140" alt="{{ unit.model }} in {{ unit.colour }}">{% endif %}
+    <h3>{{ unit.model }}</h3>
+    <p>{{ unit.colour }}{% if unit.demo %} · Sample listing{% endif %}</p>
+    <dl>
+      <div><dt>Price</dt><dd>₹{{ unit.price|inr }}</dd></div>
+      <div><dt>Condition</dt><dd>{{ unit.get_condition_display }} · {{ unit.grade }}</dd></div>
+      <div><dt>Battery</dt><dd>{{ unit.battery }}%</dd></div>
+      <div><dt>Storage</dt><dd>{{ unit.storage }}</dd></div>
+      <div><dt>Warranty</dt><dd>{{ unit.warranty|default:"Details pending" }}</dd></div>
+    </dl>
+    <a class="text-link" href="{% url 'detail' unit.pk %}">View unit <span aria-hidden="true">↗</span></a>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}

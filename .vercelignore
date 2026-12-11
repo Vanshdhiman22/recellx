@@ -1,0 +1,11 @@
+.runtime
+.owner-training
+.restricted-state
+uploads
+.env*
+*.sqlite3*
+**/__pycache__
+**/node_modules
+studio/.next
+owner_training.py
+market/training.py

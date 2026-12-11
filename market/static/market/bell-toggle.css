@@ -1,0 +1,18 @@
+.market .bell-toggle { position:relative; display:block; width:fit-content; max-width:100%; cursor:pointer; }
+.bell-toggle input[type="checkbox"] { position:absolute; width:1px; height:1px; opacity:0; }
+.bell-toggle-face {
+  display:flex; align-items:center; gap:9px; min-height:44px; padding:7px 13px;
+  border:1px solid #b6c9bc; border-radius:22px; background:#f5f8f6; color:#233c31;
+}
+.bell-toggle input:checked + .bell-toggle-face { background:#d8f0df; border-color:#5c9274; color:#16492f; }
+.bell-toggle input:focus-visible + .bell-toggle-face { outline:2px solid #519878; outline-offset:3px; }
+.bell-toggle input:disabled + .bell-toggle-face { opacity:.55; cursor:default; }
+.bell-icon { flex:none; transform-origin:50% 16%; }
+.bell-state { display:grid; margin-left:auto; font-size:12px; font-weight:700; }
+.bell-state span { grid-area:1 / 1; text-align:right; }
+.bell-state span:last-child,.bell-toggle input:checked + .bell-toggle-face .bell-state span:first-child { opacity:0; }
+.bell-toggle input:checked + .bell-toggle-face .bell-state span:last-child { opacity:1; }
+@media (prefers-reduced-motion:no-preference) {
+  .bell-toggle-face { transition:background-color 180ms ease,border-color 180ms ease; }
+  .bell-state span { transition:opacity 150ms ease; }
+}

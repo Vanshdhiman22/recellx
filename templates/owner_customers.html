@@ -1,0 +1,8 @@
+{% extends "admin/base_site.html" %}{% load prices %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="/static/market/owner.css">{% endblock %}
+{% block content %}<main class="owner-workspace">{% include "owner_navigation.html" %}
+<h1>Customers &amp; interest</h1><p>Customers who saved a phone and opted into stock alerts appear first. Each record shows the actions behind its position.</p>
+<form class="owner-search"><label for="q">Name or email</label><input id="q" name="q" value="{{ query }}"><button>Search</button></form>
+{% for r in records %}<article class="erp-record"><div><small>{{ r.tier }}</small><h2>{{ r.name }}</h2><p>{{ r.email|default:"No email on file" }}</p></div>
+<div><strong>Shopping interests</strong><p>{% for f in r.favourites %}{{ f.device.model }} · Saved<br>{% endfor %}{% if r.sub %}{{ r.sub.brands|default:"Any brand" }} · {{ r.sub.models_wanted|default:"Any model" }}<br>₹{{ r.sub.minimum|inr }} – ₹{{ r.sub.maximum|inr }}{% elif not r.favourites %}No preferences recorded{% endif %}</p></div>
+<div><strong>Contact &amp; orders</strong><p>{% if r.sub.consent %}Opted in · {% if r.sub.email_alerts %}Email {% endif %}{% if r.sub.whatsapp_alerts %}WhatsApp {% endif %}{% if r.sub.push_alerts %}Push{% endif %}{% else %}No active marketing consent{% endif %}<br>{{ r.orders|length }} order{{ r.orders|length|pluralize }}</p>{% if r.sub.whatsapp %}<p>{{ r.sub.whatsapp }}</p>{% endif %}</div></article>{% empty %}<p>No matching customer records.</p>{% endfor %}</main>{% endblock %}

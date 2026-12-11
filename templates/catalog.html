@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ category.label }} phones{% endblock %}
+{% block content %}
+<div class="catalog-heading">
+  <h1>{{ category.label }} phones</h1>
+  {% if category == "new" %}<p>Shop new phones by brand, storage and price.</p>
+  {% elif category == "second-hand" %}<p>Compare individual used phones by wear, battery and price.</p>
+  <a class="second-hand-guide-link" href="{% url 'used_showroom' %}">Second-hand showroom →</a>
+  <a class="second-hand-guide-link" href="{% url 'used_showroom' %}#bench">Inspection guide →</a>
+  {% else %}<p>Explore refurbished phones and check each listing for repair and battery details.</p>{% endif %}
+</div>
+{% if category != "refurbished" %}
+<nav class="catalog-tabs" aria-label="Shop by phone condition">
+  <a href="{% url 'catalog' %}" {% if category == "new" %}aria-current="page"{% endif %}>New phones</a>
+  <a href="{% url 'catalog_used' %}" {% if category == "second-hand" %}aria-current="page"{% endif %}>Second-hand</a>
+  <a href="{% url 'catalog_refurbished' %}" {% if category == "refurbished" %}aria-current="page"{% endif %}>Refurbished</a>
+</nav>
+{% endif %}
+<details class="catalog-filter-panel"{% if request.GET %} open{% endif %}>
+<summary>Search and filter phones</summary>
+<form class="filter-grid catalog-filters" method="get">
+  <label>Find a phone<input type="search" name="q" placeholder="Model, brand or inventory ID" value="{{request.GET.q}}"></label>
+  {% for key,label,options,current in filters %}
+    <label>{{label}}<select name="{{key}}"><option value="">{% if key == "state" and category == "refurbished" %}Available{% else %}All{% endif %}</option>{% for value,text in options %}<option value="{{value}}" {% if current == value %}selected{% endif %}>{{text}}</option>{% endfor %}</select></label>
+  {% endfor %}
+  <label>Min price (₹)<input type="number" min="0" name="min" value="{{request.GET.min}}"></label>
+  <label>Max price (₹)<input type="number" min="0" name="max" value="{{request.GET.max}}"></label>
+  {% if category != "new" %}<label>Min battery (%)<input type="number" min="0" max="100" name="battery" value="{{request.GET.battery}}"></label>{% endif %}
+  <label>Sort<select name="sort"><option value="recent" {% if sort == "recent" %}selected{% endif %}>Latest arrivals</option><option value="low" {% if sort == "low" %}selected{% endif %}>Price, low first</option><option value="high" {% if sort == "high" %}selected{% endif %}>Price, high first</option></select></label>
+  <div class="catalog-filter-actions">
+    <label><input type="checkbox" name="foldable" value="1" {% if request.GET.foldable == "1" %}checked{% endif %}> Foldables only</label>
+    <button>Apply filters</button>
+    <a href="{{ request.path }}">Clear filters</a>
+  </div>
+</form>
+</details>
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+{% if category == "new" %}
+<div id="catalog-results" class="new-phone-results" data-catalog-results>
+  {% for result in results %}{% include "new_phone_row.html" %}
+  {% empty %}<p>No matching phones. Try a different filter or <a href="/stock-alerts/">save stock preferences</a>.</p>{% endfor %}
+</div>
+{% else %}
+<div id="catalog-results" class="tiles" data-catalog-results>{% for p in phones %}{% include "card.html" %}{% empty %}<p>No matching phones. Try a different filter or <a href="/stock-alerts/">save stock preferences</a>.</p>{% endfor %}</div>
+{% endif %}
+<p class="finder-catalog-link"><a href="{% url 'phone_finder' %}">Not sure what to buy? Find my phone →</a></p>
+{% if quick_categories and show_shortcuts %}{% include "quick_phone_categories.html" %}{% endif %}
+{% if category == "refurbished" %}
+<div class="refurb-trade-row">
+  {% if favourite_brands and show_shortcuts %}{% include "favourite_phone_brands.html" %}{% endif %}
+  <a class="refurb-sell" href="/sell" aria-labelledby="refurb-sell-title" aria-describedby="refurb-sell-detail">
+    <span><strong id="refurb-sell-title">Sell your phone</strong>
+    <small id="refurb-sell-detail">Check what your current phone is worth with a demo estimate.</small></span>
+    <span class="refurb-sell-arrow" aria-hidden="true">↗</span>
+  </a>
+</div>
+{% endif %}
+{% endblock %}

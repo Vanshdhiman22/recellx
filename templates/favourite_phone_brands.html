@@ -1,0 +1,17 @@
+<section class="quick-phone-categories favourite-phone-brands" aria-labelledby="favourite-phone-brands-title">
+  <h2 id="favourite-phone-brands-title">Favourite Brands</h2>
+  <ul>
+    {% for brand in favourite_brands %}
+    <li>
+      <a class="category-orbit" href="{{ brand.url }}">
+        <strong class="favourite-brand-name">{{ brand.name }}</strong>
+        <span class="category-orbit-art" aria-hidden="true">
+          {% if brand.image %}<img src="{{ brand.image }}" alt="" width="80" height="80">
+          {% else %}<span class="category-orbit-amount">{{ brand.name|first }}</span>{% endif %}
+        </span>
+        <span class="favourite-brand-price"><small>Starting from</small><strong>₹{{ brand.price }}</strong><small>{{ brand.condition }}</small></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

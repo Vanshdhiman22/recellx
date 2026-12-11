@@ -1,0 +1,79 @@
+{% extends "base.html" %}{% load prices %}
+{% block title %}Inspect {{ product.model }}{% endblock %}
+{% block content %}
+<div class="inspect-navigation"><a href="{% url 'catalog' %}">← New Phones</a></div>
+<header class="inspect-header">
+  <h1>{{ product.model }}</h1>
+  <p>New phone · {{ selected.name }}{% if chosen %} · {{ chosen.storage }}{% endif %}</p>
+</header>
+<div class="inspect-grid">
+  <section class="inspect-gallery" aria-label="Product photos">
+    <button class="inspect-hero-image" type="button" data-open-inspect aria-label="Enlarge {{ product.model }} photo">
+      <img src="{{ selected.image }}" alt="{{ product.model }} in {{ selected.name }}">
+      <span aria-hidden="true">＋</span>
+    </button>
+    <p class="inspect-photo-credit">Manufacturer product image</p>
+    <nav class="inspect-thumbnails" aria-label="Browse colour photos">
+      {% for colour in colours %}
+      <a href="?{{ colour.query }}" title="{{ colour.name }}" {% if colour.key == selected.key %}aria-current="true"{% endif %}>
+        <img src="{{ colour.image }}" alt="{{ colour.name }}" {% if colour.key != selected.key %}loading="lazy"{% endif %}>
+      </a>
+      {% endfor %}
+    </nav>
+    <dialog class="inspect-zoom" aria-label="{{ product.model }} product photo">
+      <form method="dialog"><button autofocus>Close photo</button></form>
+      <img src="{{ selected.image }}" alt="{{ product.model }} in {{ selected.name }}" loading="lazy">
+    </dialog>
+  </section>
+  <section class="inspect-purchase" aria-labelledby="configure-heading">
+    <h2 id="configure-heading" class="inspect-shop-heading">Buy from ReCellx</h2>
+    {% if chosen %}
+    <div class="inspect-offer-header">
+      <strong data-inspect-price>₹{{ chosen.price|inr }}</strong>
+      {% if chosen.discount %}<del>₹{{ chosen.original_price|inr }}</del>{% endif %}
+      <p>Available{% if chosen.demo %} · Demo listing{% endif %}</p>
+    </div>
+    {% endif %}
+    <div class="inspect-choice">
+      <h3>Colour <span>{{ selected.name }}</span></h3>
+      <nav aria-label="Choose colour">
+        {% for colour in colours %}
+        <a class="inspect-colour-option" data-colour="{{ colour.key }}" href="?{{ colour.query }}" {% if colour.key == selected.key %}aria-current="true"{% endif %}><span aria-hidden="true"></span>{{ colour.name }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+    {% if chosen %}
+    <div class="inspect-choice">
+      <h3>Storage</h3>
+      <nav aria-label="Choose storage">
+        {% for variant in variants %}
+        <a href="?{{ variant.query }}" {% if variant.unit.pk == chosen.pk %}aria-current="true"{% endif %}>{{ variant.unit.storage }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+    <form class="inspect-order" method="post" action="/cart/add/{{ chosen.pk }}/" data-phone-price="{{ chosen.price }}">
+      {% csrf_token %}
+      <h3>Price breakdown</h3>
+      <p class="inspect-line"><span>{{ product.model }} · {{ chosen.storage }}</span><strong data-base-price>₹{{ chosen.price|inr }}</strong></p>
+      <label class="inspect-line"><span><input type="checkbox" name="kit" data-charge="{{ kit_price }}"> Essentials kit</span><span>+₹{{ kit_price|inr }}</span></label>
+      <label class="inspect-line"><span><input type="checkbox" name="warranty" data-charge="{{ cover_price }}"> Extended demo cover</span><span>+₹{{ cover_price|inr }}</span></label>
+      <p class="inspect-line inspect-total"><strong>Order total</strong><output aria-live="polite" data-order-total>₹{{ chosen.price|inr }}</output></p>
+      <p class="inspect-checkout-note">Demo checkout. No payment is collected and no delivery fee applies.</p>
+      <div class="purchase-bar"><span>Selected total <strong data-bar-total>₹{{ chosen.price|inr }}</strong></span><button class="inspect-buy" type="submit">Add to cart</button></div>
+      <a class="inspect-unit-link" href="{% url 'detail' chosen.pk %}">View unit details</a>
+    </form>
+    {% else %}
+    <div class="inspect-unavailable">
+      <h3>Currently unavailable at ReCellx</h3>
+      <p>There’s no price for this colour yet.</p>
+      <a class="action" href="/stock-alerts/?{{ alert_query }}">Get a stock alert</a>
+    </div>
+    {% endif %}
+    <div class="inspect-sell">
+      <div><h3>Have a phone to sell?</h3><p>Get an estimate for your current phone.</p></div>
+      <a href="/sell">Sell your phone →</a>
+    </div>
+  </section>
+</div>
+<script src="/static/market/inspect-phone.js" defer></script>
+{% endblock %}

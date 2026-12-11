@@ -1,0 +1,43 @@
+services:
+  web:
+    build: .
+    env_file: .env
+    environment:
+      APERTURE_BIND: 0.0.0.0
+      APERTURE_TRADE_DB: /app/.runtime/trade.sqlite3
+      APERTURE_STATE_DIR: /app/.runtime
+    ports: ["127.0.0.1:8764:8764"]
+    volumes: ["state:/app/.runtime","photos:/app/uploads"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","python","-c","import os,urllib.request as u; r=u.Request('http://127.0.0.1:8764/api/availability',headers={'Host':os.getenv('PUBLIC_HOST') or 'localhost'});u.urlopen(r,timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+  queue:
+    build: .
+    env_file: .env
+    environment:
+      APERTURE_STATE_DIR: /app/.runtime
+      REDIS_URL: redis://redis:6379/0
+    command: ["node","studio/queue.cjs"]
+    volumes: ["state:/app/.runtime","photos:/app/uploads"]
+    depends_on:
+      web: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes"]
+    volumes: ["redis_data:/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+volumes:
+  state:
+  photos:
+  redis_data:
+

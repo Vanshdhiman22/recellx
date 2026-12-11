@@ -1,0 +1,6 @@
+Django==5.2.20
+waitress==3.0.2
+Pillow>=11
+
+
+requests>=2.32,<3

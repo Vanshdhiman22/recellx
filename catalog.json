@@ -1,0 +1,362 @@
+[
+  {
+    "name": "iPhone 17",
+    "type": "Apple",
+    "year": "Pre-owned",
+    "f": "256 GB",
+    "price": 52900,
+    "col": 0,
+    "scale": 1.1,
+    "desc": "Two short scuffs on the lower frame. The display is clear when lit.",
+    "chips": [
+      "Good condition",
+      "92% battery",
+      "256 GB"
+    ],
+    "spec": [
+      [
+        "Storage",
+        "256 GB"
+      ],
+      [
+        "Brand",
+        "Apple"
+      ],
+      [
+        "Display",
+        "6.3-inch Super Retina XDR"
+      ],
+      [
+        "Finish",
+        "Lavender"
+      ],
+      [
+        "Platform",
+        "A19"
+      ],
+      [
+        "Port",
+        "USB-C"
+      ],
+      [
+        "Demo unit",
+        "AR-101"
+      ],
+      [
+        "Battery capacity",
+        "92%"
+      ]
+    ],
+    "condition": [
+      "Lower frame scuffs",
+      "92% battery capacity",
+      "Good cosmetic grade"
+    ],
+    "shots": [],
+    "acc": [],
+    "grade": "Good",
+    "unit": "AR-101",
+    "battery": 92,
+    "wear": "Lower frame scuffs"
+  },
+  {
+    "name": "Galaxy Z Fold8",
+    "type": "Samsung",
+    "year": "Pre-owned",
+    "f": "256 GB",
+    "price": 99900,
+    "col": 2,
+    "scale": 1.1,
+    "desc": "Fine rub marks on the hinge cover. Both screens respond to touch and the hinge opens flat.",
+    "chips": [
+      "Very good condition",
+      "94% battery",
+      "256 GB"
+    ],
+    "spec": [
+      [
+        "Storage",
+        "256 GB"
+      ],
+      [
+        "Brand",
+        "Samsung"
+      ],
+      [
+        "Display",
+        "Fold-out inner display"
+      ],
+      [
+        "Finish",
+        "Lavender"
+      ],
+      [
+        "Platform",
+        "Android"
+      ],
+      [
+        "Port",
+        "USB-C"
+      ],
+      [
+        "Demo unit",
+        "AR-102"
+      ],
+      [
+        "Battery capacity",
+        "94%"
+      ]
+    ],
+    "condition": [
+      "Hinge rub marks",
+      "94% battery capacity",
+      "Very good cosmetic grade"
+    ],
+    "shots": [],
+    "acc": [],
+    "grade": "Very good",
+    "unit": "AR-102",
+    "battery": 94,
+    "wear": "Hinge rub marks"
+  },
+  {
+    "name": "iPhone Air",
+    "type": "Apple",
+    "year": "Pre-owned",
+    "f": "256 GB",
+    "price": 58900,
+    "col": 0,
+    "scale": 1.1,
+    "desc": "Shallow hairline scratches on the back panel catch the light. The front glass is intact.",
+    "chips": [
+      "Good condition",
+      "89% battery",
+      "256 GB"
+    ],
+    "spec": [
+      [
+        "Storage",
+        "256 GB"
+      ],
+      [
+        "Brand",
+        "Apple"
+      ],
+      [
+        "Display",
+        "6.5-inch Super Retina XDR"
+      ],
+      [
+        "Finish",
+        "Sky Blue"
+      ],
+      [
+        "Platform",
+        "A19 Pro"
+      ],
+      [
+        "Port",
+        "USB-C"
+      ],
+      [
+        "Demo unit",
+        "AR-103"
+      ],
+      [
+        "Battery capacity",
+        "89%"
+      ]
+    ],
+    "condition": [
+      "Back-panel scratches",
+      "89% battery capacity",
+      "Good cosmetic grade"
+    ],
+    "shots": [],
+    "acc": [],
+    "grade": "Good",
+    "unit": "AR-103",
+    "battery": 89,
+    "wear": "Back-panel scratches"
+  },
+  {
+    "name": "Galaxy S26 Ultra",
+    "type": "Samsung",
+    "year": "Pre-owned",
+    "f": "512 GB",
+    "price": 74900,
+    "col": 1,
+    "scale": 1.1,
+    "desc": "Small nicks along the lower corner. The S Pen seats securely and the screen has no chips.",
+    "chips": [
+      "Good condition",
+      "88% battery",
+      "512 GB"
+    ],
+    "spec": [
+      [
+        "Storage",
+        "512 GB"
+      ],
+      [
+        "Brand",
+        "Samsung"
+      ],
+      [
+        "Display",
+        "Galaxy Ultra display"
+      ],
+      [
+        "Finish",
+        "Cobalt Violet"
+      ],
+      [
+        "Platform",
+        "Android"
+      ],
+      [
+        "Port",
+        "USB-C"
+      ],
+      [
+        "Demo unit",
+        "AR-104"
+      ],
+      [
+        "Battery capacity",
+        "88%"
+      ]
+    ],
+    "condition": [
+      "Corner nicks",
+      "88% battery capacity",
+      "Good cosmetic grade"
+    ],
+    "shots": [],
+    "acc": [],
+    "grade": "Good",
+    "unit": "AR-104",
+    "battery": 88,
+    "wear": "Corner nicks"
+  },
+  {
+    "name": "iPhone 16",
+    "type": "Apple",
+    "year": "Pre-owned",
+    "f": "128 GB",
+    "price": 31900,
+    "col": 0,
+    "scale": 1.1,
+    "desc": "The lower frame shows several scuffs from daily use. Battery capacity is reduced.",
+    "chips": [
+      "Fair condition",
+      "84% battery",
+      "128 GB"
+    ],
+    "spec": [
+      [
+        "Storage",
+        "128 GB"
+      ],
+      [
+        "Brand",
+        "Apple"
+      ],
+      [
+        "Display",
+        "6.1-inch Super Retina XDR"
+      ],
+      [
+        "Finish",
+        "Teal"
+      ],
+      [
+        "Platform",
+        "A18"
+      ],
+      [
+        "Port",
+        "USB-C"
+      ],
+      [
+        "Demo unit",
+        "AR-105"
+      ],
+      [
+        "Battery capacity",
+        "84%"
+      ]
+    ],
+    "condition": [
+      "Visible frame wear",
+      "84% battery capacity",
+      "Fair cosmetic grade"
+    ],
+    "shots": [],
+    "acc": [],
+    "grade": "Fair",
+    "unit": "AR-105",
+    "battery": 84,
+    "wear": "Visible frame wear"
+  },
+  {
+    "name": "Galaxy Z Flip7",
+    "type": "Samsung",
+    "year": "Pre-owned",
+    "f": "256 GB",
+    "price": 38900,
+    "col": 2,
+    "scale": 1.1,
+    "desc": "Scuffing along the hinge edge and a visible fold crease. Both displays work.",
+    "chips": [
+      "Fair condition",
+      "86% battery",
+      "256 GB"
+    ],
+    "spec": [
+      [
+        "Storage",
+        "256 GB"
+      ],
+      [
+        "Brand",
+        "Samsung"
+      ],
+      [
+        "Display",
+        "Folding main display"
+      ],
+      [
+        "Finish",
+        "Blue Shadow"
+      ],
+      [
+        "Platform",
+        "Android"
+      ],
+      [
+        "Port",
+        "USB-C"
+      ],
+      [
+        "Demo unit",
+        "AR-106"
+      ],
+      [
+        "Battery capacity",
+        "86%"
+      ]
+    ],
+    "condition": [
+      "Hinge-edge scuffs",
+      "86% battery capacity",
+      "Fair cosmetic grade"
+    ],
+    "shots": [],
+    "acc": [],
+    "grade": "Fair",
+    "unit": "AR-106",
+    "battery": 86,
+    "wear": "Hinge-edge scuffs"
+  }
+]

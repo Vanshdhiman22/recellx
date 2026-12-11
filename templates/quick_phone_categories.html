@@ -1,0 +1,19 @@
+<section class="quick-phone-categories" aria-labelledby="quick-phone-categories-title">
+  <h2 id="quick-phone-categories-title">Shop by category</h2>
+  <ul>
+    {% for item in quick_categories %}
+    <li>
+      <a class="category-orbit" href="{{ item.url }}">
+        <span class="category-orbit-art" aria-hidden="true">
+          {% if item.image %}
+          <img src="{{ item.image }}" alt="" width="80" height="80">
+          {% else %}
+          <span class="category-orbit-amount">{{ item.graphic|default:"Phones" }}</span>
+          {% endif %}
+        </span>
+        <span>{{ item.label }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
